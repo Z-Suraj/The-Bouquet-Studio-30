@@ -1,0 +1,266 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A handcrafted bouquet, chocolate hamper, forever flower arrangement, or personalized gift item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "price": { "type": "number" },
+        "category": { "type": "string", "enum": ["Chocolate Bouquets", "Forever Flowers", "Personalized Gifts", "Luxury Hampers"] },
+        "occasions": { "type": "array" },
+        "shortDescription": { "type": "string", "maxLength": 260 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "image": { "type": "string", "maxLength": 500 },
+        "gallery": { "type": "array" },
+        "published": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "inStock": { "type": "boolean" },
+        "stockQuantity": { "type": "number" },
+        "badge": { "type": "string", "maxLength": 40 },
+        "customizable": { "type": "boolean" },
+        "leadTimeDays": { "type": "number" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "price", "category", "image", "published", "inStock"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Storefront collection category managed by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 400 },
+        "featuredImage": { "type": "string", "maxLength": 500 },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "productIds": { "type": "array" }
+      },
+      "required": ["id", "name", "active"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record containing private customer details and line items.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 5, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "customerPhone": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "shippingAddress": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "pincode": { "type": "string", "minLength": 6, "maxLength": 10 },
+        "giftNote": { "type": "string", "maxLength": 500 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["UPI Verification Pending", "Bank Transfer Pending", "Cash on Delivery"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending Verification", "Awaiting Payment", "Verified", "Refunded"] },
+        "status": { "type": "string", "enum": ["Pending", "Order Received", "Confirmed", "Preparing", "Handcrafting", "Quality Check", "Ready for Dispatch", "Shipped", "Dispatched", "Delivered", "Cancelled"] },
+        "trackingNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "customerName", "customerEmail", "customerPhone", "shippingAddress", "city", "pincode", "items", "subtotal", "shippingFee", "totalAmount", "paymentMethod", "paymentStatus", "status"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Public non-PII order status snapshot for customer order tracking by order number.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 5, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "status": { "type": "string", "enum": ["Pending", "Order Received", "Confirmed", "Preparing", "Handcrafting", "Quality Check", "Ready for Dispatch", "Shipped", "Dispatched", "Delivered", "Cancelled"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending Verification", "Awaiting Payment", "Verified", "Refunded"] },
+        "itemCount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "city": { "type": "string", "maxLength": 80 },
+        "trackingNote": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "status", "paymentStatus", "itemCount", "totalAmount"]
+    },
+    "CustomRequest": {
+      "title": "CustomRequest",
+      "description": "Personalized custom bouquet inquiry submitted through the interactive custom bouquet studio.",
+      "type": "object",
+      "properties": {
+        "requestCode": { "type": "string", "minLength": 5, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "occasion": { "type": "string", "maxLength": 80 },
+        "baseStyle": { "type": "string", "maxLength": 80 },
+        "wrapPalette": { "type": "string", "maxLength": 80 },
+        "ribbonColor": { "type": "string", "maxLength": 80 },
+        "addons": { "type": "array" },
+        "personalMessage": { "type": "string", "maxLength": 500 },
+        "estimatedBudget": { "type": "number" },
+        "quotedPrice": { "type": "number" },
+        "referencePhotoUrl": { "type": "string", "maxLength": 500 },
+        "preferredDate": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["New Inquiry", "Quoted", "Confirmed", "In Crafting", "Completed", "Declined", "Archived"] },
+        "adminNotes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestCode", "customerName", "customerPhone", "occasion", "baseStyle", "wrapPalette", "estimatedBudget", "status"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Administrator-managed payment verification and settlement/payout ledger record.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 5, "maxLength": 32 },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "maxLength": 60 },
+        "referenceId": { "type": "string", "maxLength": 120 },
+        "paymentStatus": { "type": "string", "enum": ["Pending Verification", "Awaiting Payment", "Verified", "Refunded"] },
+        "settlementStatus": { "type": "string", "enum": ["Unsettled", "Pending Payout", "Settled"] },
+        "notes": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "amount", "method", "paymentStatus", "settlementStatus"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Customer inquiry from the Contact page.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["Unread", "Replied", "Resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "message", "status"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Publicly readable storefront settings and safe plain-text CMS content managed by admins.",
+      "type": "object",
+      "properties": {
+        "announcementText": { "type": "string", "maxLength": 200 },
+        "shippingFee": { "type": "number" },
+        "freeShippingThreshold": { "type": "number" },
+        "instagramHandle": { "type": "string", "maxLength": 60 },
+        "studioCity": { "type": "string", "maxLength": 80 },
+        "acceptingCustomOrders": { "type": "boolean" },
+        "marqueeItems": { "type": "array" },
+        "promoBannerText": { "type": "string", "maxLength": 220 },
+        "featuredProductIds": { "type": "array" },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "contactPhone": { "type": "string", "maxLength": 30 },
+        "founderDescription": { "type": "string", "maxLength": 1200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["announcementText", "shippingFee", "freeShippingThreshold", "instagramHandle", "acceptingCustomOrders"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator registry entry keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "nickname": { "type": "string", "maxLength": 60 },
+        "role": { "type": "string", "enum": ["owner", "store_manager", "order_manager", "product_manager", "admin"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "active"]
+    },
+    "OwnerProfile": {
+      "title": "OwnerProfile",
+      "description": "Private owner profile details accessible only inside the protected admin dashboard.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nickname": { "type": "string", "maxLength": 60 },
+        "roleLabel": { "type": "string", "maxLength": 60 },
+        "businessName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "bio": { "type": "string", "maxLength": 1000 },
+        "studioLocation": { "type": "string", "maxLength": 120 },
+        "portraitUrl": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "roleLabel", "businessName", "email"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable append-only security audit trail for administrative actions.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "actorRole": { "type": "string", "maxLength": 40 },
+        "action": { "type": "string", "enum": ["ADMIN_LOGIN", "ADMIN_LOGOUT", "PRODUCT_CREATED", "PRODUCT_UPDATED", "PRICE_CHANGED", "PRODUCT_PUBLISHED", "COLLECTION_UPDATED", "MEDIA_UPLOADED", "MEDIA_DELETED", "ORDER_STATUS_CHANGED", "ADMIN_ROLE_CHANGED", "PROFILE_UPDATED", "SETTINGS_UPDATED"] },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "actorRole", "action", "targetType", "targetId", "summary"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Handcrafted bouquet and gift catalogue shared between public storefront and admin portal."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Storefront gift collections and categories."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private customer order records accessible only to verified administrators and the order owner."
+    },
+    "/orderTracking/{orderNumber}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Non-PII order status document keyed by orderNumber for public order tracking."
+    },
+    "/customRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/CustomRequest" },
+      "description": "Custom bouquet builder submissions containing customer contact details."
+    },
+    "/paymentRecords/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Administrator-only payment verification and payout settlement ledger."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact inquiries submitted by visitors, readable only by verified administrators."
+    },
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Global storefront settings and safe plain-text CMS content."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Server-enforced administrator authorization registry."
+    },
+    "/ownerProfiles/{uid}": {
+      "schema": { "$ref": "#/entities/OwnerProfile" },
+      "description": "Private owner profile records strictly isolated from the public storefront."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable administrative security audit trail."
+    }
+  }
+}

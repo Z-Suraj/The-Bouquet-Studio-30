@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pearl: #FFF9FB;
+  --color-blush: #F8C8DC;
+  --color-soft-pink: #FCE4EC;
+  --color-dusty-rose: #D88CA0;
+  --color-raspberry: #C2185B;
+  --color-burgundy: #512D3B;
+  --color-champagne: #D4AF37;
+
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-script: "Great Vibes", cursive;
+}
+
+@layer base {
+  html, body {
+    background-color: #FFF9FB;
+    color: #512D3B;
+    font-family: "Poppins", system-ui, -apple-system, sans-serif;
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #C2185B;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle artisanal paper texture overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(81, 45, 59, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Editorial satin sheen border */
+.border-coquette {
+  border-color: rgba(216, 140, 160, 0.28);
+}
+
+/* Tabular numbers for INR pricing and admin analytics */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF9FB;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E8B9CB;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D88CA0;
+}
+
+/* Seamless compositor-driven linear marquee loop */
+@keyframes tbs-marquee-linear {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tbs-marquee-track {
+  animation-name: tbs-marquee-linear;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes tbs-gold-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(6px, -16px, 0) scale(1.22);
+    opacity: 0.85;
+  }
+}
+
+@keyframes tbs-polaroid-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.tbs-gold-mote {
+  animation: tbs-gold-float 5.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.tbs-polaroid-drift {
+  animation: tbs-polaroid-float 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
